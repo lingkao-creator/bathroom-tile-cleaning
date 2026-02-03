@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浴室污垢診斷室 - 早安健康</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .brand-green { background-color: #69BE28; }
+        .text-brand-green { color: #69BE28; }
+        .brand-orange { background-color: #F39800; }
+        .text-brand-orange { color: #F39800; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .animate-fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col items-center p-4">
+
+    <!-- Header -->
+    <header class="w-full max-w-md text-center mb-6 mt-4">
+        <div class="inline-block bg-white px-4 py-1 rounded-full text-xs font-bold tracking-widest text-gray-500 mb-2 border border-gray-200">早安健康編輯部監製</div>
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">浴室污垢<br><span class="text-brand-green">「對症下藥」診斷室</span></h1>
+        <p class="text-sm text-gray-600">別再用鋼絲球狂刷了！<br>點擊你看見的污垢顏色，找出正確剋星。</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md">
+        
+        <!-- Symptom Grid -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+            <!-- Card 1: Black Mold -->
+            <button onclick="diagnose('mold')" class="card-hover bg-white p-4 rounded-xl border border-gray-200 text-left focus:ring-2 focus:ring-green-400 focus:outline-none transition-all h-32 flex flex-col justify-between">
+                <div class="bg-gray-800 w-8 h-8 rounded-full flex items-center justify-center text-lg shadow-sm">🦠</div>
+                <div>
+                    <h3 class="font-bold text-gray-800">黑色/綠色斑點</h3>
+                    <p class="text-xs text-gray-500 mt-1">常出現在矽利康、磁磚縫</p>
+                </div>
+            </button>
+
+            <!-- Card 2: Water Scale -->
+            <button onclick="diagnose('scale')" class="card-hover bg-white p-4 rounded-xl border border-gray-200 text-left focus:ring-2 focus:ring-green-400 focus:outline-none transition-all h-32 flex flex-col justify-between">
+                <div class="bg-blue-100 text-blue-500 w-8 h-8 rounded-full flex items-center justify-center text-lg shadow-sm">💧</div>
+                <div>
+                    <h3 class="font-bold text-gray-800">白色霧狀/結塊</h3>
+                    <p class="text-xs text-gray-500 mt-1">常出現在鏡子、水龍頭</p>
+                </div>
+            </button>
+
+            <!-- Card 3: Pink Slime -->
+            <button onclick="diagnose('pink')" class="card-hover bg-white p-4 rounded-xl border border-gray-200 text-left focus:ring-2 focus:ring-green-400 focus:outline-none transition-all h-32 flex flex-col justify-between">
+                <div class="bg-pink-100 text-pink-500 w-8 h-8 rounded-full flex items-center justify-center text-lg shadow-sm">🌸</div>
+                <div>
+                    <h3 class="font-bold text-gray-800">粉紅色黏滑垢</h3>
+                    <p class="text-xs text-gray-500 mt-1">常出現在地板、排水口</p>
+                </div>
+            </button>
+
+            <!-- Card 4: Soap Scum -->
+            <button onclick="diagnose('soap')" class="card-hover bg-white p-4 rounded-xl border border-gray-200 text-left focus:ring-2 focus:ring-green-400 focus:outline-none transition-all h-32 flex flex-col justify-between">
+                <div class="bg-yellow-100 text-yellow-600 w-8 h-8 rounded-full flex items-center justify-center text-lg shadow-sm">🧼</div>
+                <div>
+                    <h3 class="font-bold text-gray-800">乳白色黏稠垢</h3>
+                    <p class="text-xs text-gray-500 mt-1">常出現在浴缸、洗手台</p>
+                </div>
+            </button>
+        </div>
+
+        <!-- Result Section (Dynamic) -->
+        <div id="result-card" class="bg-white rounded-2xl shadow-lg border-t-4 border-green-500 overflow-hidden hidden animate-fade-in">
+            <!-- Header -->
+            <div class="p-5 bg-green-50 border-b border-green-100 flex justify-between items-start">
+                <div>
+                    <span class="text-xs font-bold text-green-600 uppercase tracking-wide">診斷結果</span>
+                    <h2 id="result-title" class="text-xl font-bold text-gray-800 mt-1"></h2>
+                    <p id="result-enemy" class="text-sm text-gray-600"></p>
+                </div>
+                <div id="result-icon" class="text-3xl"></div>
+            </div>
+
+            <!-- Solution -->
+            <div class="p-5 space-y-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-orange-100 text-orange-600 p-1 rounded text-xs font-bold">必備武器</span>
+                        <h3 id="result-weapon" class="font-bold text-gray-800"></h3>
+                    </div>
+                    <p id="result-method" class="text-sm text-gray-600 leading-relaxed bg-gray-50 p-3 rounded-lg border border-gray-100"></p>
+                </div>
+
+                <!-- Warning Box -->
+                <div class="bg-red-50 p-3 rounded-lg border border-red-100 flex gap-3 items-start">
+                    <span class="text-red-500 text-lg mt-0.5">⚠️</span>
+                    <div>
+                        <h4 class="text-xs font-bold text-red-700 uppercase mb-1">專家警告</h4>
+                        <p id="result-warning" class="text-xs text-red-600 leading-snug"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-gray-400 max-w-md pb-4">
+        <p>⚠️ 清潔時請保持通風，並佩戴手套與口罩。</p>
+        <p class="mt-1">切勿混合酸性與含氯清潔劑，以免產生毒氣。</p>
+    </footer>
+
+    <script>
+        const data = {
+            mold: {
+                title: "這是「黴菌」",
+                enemy: "敵人屬性：黑色/綠色斑點，深入根部",
+                weapon: "漂白水 (含氯)",
+                icon: "🦠",
+                method: "譚敦慈濕敷法：保持乾燥，將廚房紙巾沾漂白水，濕敷在發霉處靜置一晚。隔天撕下沖水，完全免刷洗！(最後用冷水沖洗)",
+                warning: "嚴禁混用酸性清潔劑(如檸檬酸、鹽酸)！會產生有毒氯氣。勿用熱水沖洗，以免助長黴菌。"
+            },
+            scale: {
+                title: "這是「水垢」",
+                enemy: "敵人屬性：白色鱗狀痕跡，鹼性碳酸鈣",
+                weapon: "檸檬酸 (酸性)",
+                icon: "💧",
+                method: "酸鹼中和法：將檸檬酸粉與水以 1:10 溶解，噴灑靜置 10-20 分鐘後，用軟海綿輕輕畫圓擦拭。",
+                warning: "大理石、天然石材、鐵製品「禁用」檸檬酸，會導致白化腐蝕。電鍍水龍頭勿長時間浸泡。"
+            },
+            pink: {
+                title: "這是「細菌/皮脂」",
+                enemy: "敵人屬性：粉紅色黏滑垢 (沙雷氏菌)",
+                weapon: "小蘇打 或 漂白水",
+                icon: "🌸",
+                method: "這通常是細菌以皮脂為食。輕微的用小蘇打刷洗即可；若有色素沉澱，可用稀釋漂白水殺菌漂白。",
+                warning: "雖然容易刷掉，但繁殖速度快。清潔後建議擦乾水分，並多開抽風機保持乾燥。"
+            },
+            soap: {
+                title: "這是「皂垢」",
+                enemy: "敵人屬性：乳白色黏稠，油脂+礦物質",
+                weapon: "小蘇打 + 熱水",
+                icon: "🧼",
+                method: "去油解方：在污漬處噴點白醋軟化，再撒上小蘇打粉刷洗，利用氣泡與顆粒帶走黏膩油垢。",
+                warning: "如果堆積太厚，可以直接用切半的檸檬塗抹（天然果酸分解油脂），既乾淨又清香。"
+            }
+        };
+
+        function diagnose(type) {
+            const resultCard = document.getElementById('result-card');
+            const info = data[type];
+
+            // Update Content
+            document.getElementById('result-title').innerText = info.title;
+            document.getElementById('result-enemy').innerText = info.enemy;
+            document.getElementById('result-weapon').innerText = info.weapon;
+            document.getElementById('result-icon').innerText = info.icon;
+            document.getElementById('result-method').innerText = info.method;
+            document.getElementById('result-warning').innerText = info.warning;
+
+            // Show and Scroll
+            resultCard.classList.remove('hidden');
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
